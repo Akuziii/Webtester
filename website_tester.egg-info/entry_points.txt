@@ -1,0 +1,3 @@
+[console_scripts]
+akuzi-webtester = website_tester.ui:app
+webtest = website_tester.cli:app

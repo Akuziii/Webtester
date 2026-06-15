@@ -1,0 +1,67 @@
+Metadata-Version: 2.4
+Name: website-tester
+Version: 0.1.0
+Summary: CLI tool for website testing, availability checks, content validation, and simple audits.
+Author-email: GitHub Copilot <noreply@example.com>
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: httpx>=0.28
+Requires-Dist: beautifulsoup4>=4.12
+Requires-Dist: typer>=0.9
+Requires-Dist: rich>=13.0
+Provides-Extra: screenshots
+Requires-Dist: playwright>=1.44; extra == "screenshots"
+
+# Website Tester
+
+A simple Python CLI tool for testing websites, checking availability, validating content, and auditing links.
+
+## Install
+
+```bash
+pip install -e .
+```
+
+## Usage
+
+```bash
+webtest check https://example.com
+webtest validate https://example.com --contains "Example Domain"
+webtest links https://example.com
+webtest audit https://example.com
+webtest screenshot https://example.com --output example.png
+webtest test https://example.com https://example.org
+webtest test --file urls.txt
+```
+
+### Screenshot support
+Install the optional dependency before using `screenshot`:
+
+```bash
+py -m pip install playwright
+py -m playwright install chromium
+```
+
+### Batch test file format
+Create `urls.txt` with one URL per line:
+
+```text
+https://example.com
+https://example.org
+```
+
+### Akuzi WebTester UI
+Run the GUI-style interface from the command line:
+
+```bash
+akuzi-webtester run
+```
+
+You can also pass options directly:
+
+```bash
+akuzi-webtester run --command check --url https://example.com
+akuzi-webtester run --command validate --url https://example.com --contains "Example Domain"
+akuzi-webtester run --command screenshot --url https://example.com --output example.png
+akuzi-webtester run --command test --url https://example.com --contains "Example Domain"
+```

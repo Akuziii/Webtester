@@ -1,0 +1,22 @@
+[project]
+name = "website-tester"
+version = "0.1.0"
+description = "CLI tool for website testing, availability checks, content validation, and simple audits."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "GitHub Copilot", email = "noreply@example.com" }
+]
+dependencies = [
+  "httpx>=0.28",
+  "beautifulsoup4>=4.12",
+  "typer>=0.9",
+  "rich>=13.0"
+]
+
+[project.optional-dependencies]
+screenshots = ["playwright>=1.44"]
+
+[project.scripts]
+webtest = "website_tester.cli:app"
+akuzi-webtester = "website_tester.ui:app"
